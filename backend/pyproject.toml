@@ -50,6 +50,7 @@ known-first-party = ["app"]
 python_version = "3.11"
 strict = true
 mypy_path = "."
+explicit_package_bases = true
 plugins = ["pydantic.mypy"]
 exclude = ["build", "dist"]
 

@@ -14,10 +14,12 @@ quantum advantage.
 
 ## Status
 
-Phase 1 of 10 is complete: repository foundation, backend health scaffold,
-frontend design-token scaffold, CI and project governance. Mathematical model,
-classical controllers, SUMO integration, QAOA, experiment runner, API/DB,
-product UI and production hardening land in later phases.
+Phases 1-3 of 10 are complete: repository foundation, backend/frontend
+scaffolds, the Stage A mathematical model with verified QUBO/Ising mapping and
+exact evaluator, and classical solver baselines (fixed-time, actuated,
+max-pressure-style, exact-small) behind one shared contract. SUMO integration,
+QAOA, experiment runner, API/DB, product UI and production hardening land in
+later phases.
 
 See:
 
