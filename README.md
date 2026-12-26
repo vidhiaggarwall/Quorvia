@@ -45,10 +45,29 @@ configs, scripts, generated reports).
 
 ## Quick start (local development)
 
-Prerequisites: Python 3.11–3.14, Node 24+, npm. Docker is optional for Phase 1.
-On Windows PowerShell use `npm.cmd` (npm.ps1 execution policy).
+Prerequisites: Python 3.11–3.14, Node 22.12+ (24 recommended), npm. Docker is
+optional through Phase 2. On Windows PowerShell use `npm.cmd` (`npm.ps1` is
+blocked by execution policy).
 
-### Backend
+### Both servers together (recommended)
+
+From the repository root:
+
+```powershell
+npm.cmd install        # once, creates the small root lockfile
+npm.cmd run dev
+```
+
+This starts Uvicorn on `127.0.0.1:8000` and Vite on `localhost:5173` in one
+session, with `[backend]` / `[frontend]` prefixed logs, a port-in-use check,
+health confirmation and clean shutdown on Ctrl+C or if either process exits.
+Open `http://localhost:5173`; `/api` is proxied to the backend automatically.
+
+Optional overrides: `BACKEND_PORT`, `FRONTEND_PORT`, `QUORVIA_PYTHON` (explicit
+Python interpreter). If `BACKEND_PORT` is changed, the Vite proxy follows it via
+`QUORVIA_BACKEND_URL`.
+
+### Backend on its own
 
 ```powershell
 cd backend
