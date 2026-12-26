@@ -22,6 +22,10 @@ dev = [
     "pytest==9.2.0",
     "ruff==0.17.8",
 ]
+sumo = [
+    "eclipse-sumo==1.29.0",
+    "traci==1.29.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["."]
@@ -44,7 +48,13 @@ select = ["E", "F", "I", "UP", "B", "SIM", "S", "C4", "RUF"]
 known-first-party = ["app"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101"]
+"tests/**" = ["S101", "S314"]
+# Seeded RNG for reproducible demand, parsing our own generated .net.xml,
+# and invoking netconvert with a fixed argument list are all intentional.
+"app/simulation/assets.py" = ["S311", "S314", "S603"]
+"app/simulation/micro.py" = ["S311"]
+# TraCI queries race vehicle departures; per-vehicle failures are expected.
+"app/simulation/sumo_adapter.py" = ["S110", "S112"]
 
 [tool.mypy]
 python_version = "3.11"
@@ -57,6 +67,10 @@ exclude = ["build", "dist"]
 [[tool.mypy.overrides]]
 module = ["tests.*"]
 disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["traci", "traci.*", "sumolib", "sumolib.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 minversion = "8.0"
