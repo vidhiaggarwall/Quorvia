@@ -14,12 +14,13 @@ quantum advantage.
 
 ## Status
 
-Phases 1-4 of 10 are complete: repository foundation, backend/frontend
+Phases 1-5 of 10 are complete: repository foundation, backend/frontend
 scaffolds, the Stage A mathematical model with verified QUBO/Ising mapping and
 exact evaluator, classical solver baselines (fixed-time, actuated,
-max-pressure-style, exact-small) behind one shared contract, and real
-SUMO/TraCI simulation with a safety-gated signal adapter and seeded demand
-scenarios. QAOA, experiment runner, API/DB, product UI and production
+max-pressure-style, exact-small, simulated annealing) behind one shared
+contract, real SUMO/TraCI simulation with a safety-gated signal adapter and
+seeded demand scenarios, and a QAOA solver on the pinned Qiskit stack with
+full run metadata. Experiment runner, API/DB, product UI and production
 hardening land in later phases.
 
 See:

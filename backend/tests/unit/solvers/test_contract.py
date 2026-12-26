@@ -10,7 +10,7 @@ from app.domain.traffic.costs import plan_cost_veh_s
 from app.domain.traffic.feasibility import ViolationCode, validate_plan
 from app.domain.traffic.models import ApproachId, PhaseId, SignalControllerState, TrafficState
 from app.solvers import build_default_solvers
-from app.solvers.base import SolverProblem
+from app.solvers.base import Solver, SolverProblem
 
 
 def _zero_state() -> TrafficState:
@@ -20,12 +20,23 @@ def _zero_state() -> TrafficState:
     )
 
 
+def _classical_solvers() -> dict[str, Solver]:
+    # The default QAOA configuration is deliberately excluded from the
+    # multi-seed contract loops below (each run costs seconds of simulator
+    # time); test_quantum.py covers QAOA schema parity with a small budget.
+    return {
+        solver_id: solver
+        for solver_id, solver in build_default_solvers().items()
+        if solver_id != "qaoa"
+    }
+
+
 @pytest.mark.parametrize("seed", [0, 7, 42, 10_000])
 def test_all_solvers_share_result_schema_on_canonical_problem(seed: int) -> None:
     problem = canonical_problem(seed=seed)
     expected_fields = set(build_default_solvers()["fixed_time"].solve(problem).model_dump())
 
-    for solver_id, solver in build_default_solvers().items():
+    for solver_id, solver in _classical_solvers().items():
         result = solver.solve(problem)
 
         assert set(result.model_dump()) == expected_fields
@@ -49,7 +60,7 @@ def test_all_solvers_share_result_schema_on_canonical_problem(seed: int) -> None
 def test_all_solvers_are_deterministic_for_a_fixed_problem() -> None:
     problem = canonical_problem(seed=123)
 
-    for solver in build_default_solvers().values():
+    for solver in _classical_solvers().values():
         first = solver.solve(problem)
         second = solver.solve(problem)
 
@@ -82,7 +93,7 @@ def test_no_solver_emits_a_green_plan_while_clearance_is_active() -> None:
         )
     )
 
-    for solver in build_default_solvers().values():
+    for solver in _classical_solvers().values():
         result = solver.solve(problem)
 
         assert result.selected_plan is None
@@ -98,7 +109,7 @@ def test_no_solver_emits_a_green_plan_while_clearance_is_active() -> None:
 def test_all_solvers_stay_feasible_on_zero_queue_state() -> None:
     problem = canonical_problem(traffic_state=_zero_state())
 
-    for solver in build_default_solvers().values():
+    for solver in _classical_solvers().values():
         result = solver.solve(problem)
         assert result.feasible is True
         assert result.selected_plan is not None

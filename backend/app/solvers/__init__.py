@@ -5,8 +5,17 @@ from app.solvers.base import ObjectiveBreakdown, Solver, SolverProblem, SolverRe
 from app.solvers.exact_small import ExactSmallConfig, ExactSmallSolver
 from app.solvers.fixed_time import FixedTimeConfig, FixedTimeSolver
 from app.solvers.max_pressure import MaxPressureConfig, MaxPressureStyleSolver
+from app.solvers.qaoa import QaoaConfig, QaoaSolver
+from app.solvers.qubo_heuristic import SimulatedAnnealingConfig, SimulatedAnnealingSolver
 
-SOLVER_IDS = ("fixed_time", "actuated", "max_pressure_style", "exact_small")
+SOLVER_IDS = (
+    "fixed_time",
+    "actuated",
+    "max_pressure_style",
+    "exact_small",
+    "simulated_annealing",
+    "qaoa",
+)
 
 
 def build_default_solvers() -> dict[str, Solver]:
@@ -16,6 +25,8 @@ def build_default_solvers() -> dict[str, Solver]:
         "actuated": ActuatedSolver(),
         "max_pressure_style": MaxPressureStyleSolver(),
         "exact_small": ExactSmallSolver(),
+        "simulated_annealing": SimulatedAnnealingSolver(),
+        "qaoa": QaoaSolver(),
     }
 
 
@@ -30,6 +41,10 @@ __all__ = [
     "MaxPressureConfig",
     "MaxPressureStyleSolver",
     "ObjectiveBreakdown",
+    "QaoaConfig",
+    "QaoaSolver",
+    "SimulatedAnnealingConfig",
+    "SimulatedAnnealingSolver",
     "Solver",
     "SolverProblem",
     "SolverResult",

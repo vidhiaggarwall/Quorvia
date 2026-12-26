@@ -19,12 +19,24 @@ dependencies = [
 dev = [
     "httpx2==2.18.2",
     "mypy==2.5.0",
+    "numpy==2.5.5",
     "pytest==9.2.0",
+    "qiskit==2.6.3",
+    "qiskit-aer==0.18.4",
+    "qiskit-algorithms==0.4.0",
     "ruff==0.17.8",
+    "scipy==1.18.1",
 ]
 sumo = [
     "eclipse-sumo==1.29.0",
     "traci==1.29.0",
+]
+quantum = [
+    "numpy==2.5.5",
+    "qiskit==2.6.3",
+    "qiskit-aer==0.18.4",
+    "qiskit-algorithms==0.4.0",
+    "scipy==1.18.1",
 ]
 
 [tool.setuptools.packages.find]
@@ -55,6 +67,9 @@ known-first-party = ["app"]
 "app/simulation/micro.py" = ["S311"]
 # TraCI queries race vehicle departures; per-vehicle failures are expected.
 "app/simulation/sumo_adapter.py" = ["S110", "S112"]
+# Seeded RNG drives reproducible annealing; Qiskit parameter names use Greek letters.
+"app/solvers/qubo_heuristic.py" = ["S311"]
+"app/solvers/quantum_adapter.py" = ["RUF001"]
 
 [tool.mypy]
 python_version = "3.11"
@@ -70,6 +85,10 @@ disallow_untyped_defs = true
 
 [[tool.mypy.overrides]]
 module = ["traci", "traci.*", "sumolib", "sumolib.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["qiskit", "qiskit.*", "qiskit_aer", "qiskit_aer.*", "qiskit_algorithms", "qiskit_algorithms.*", "scipy", "scipy.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
