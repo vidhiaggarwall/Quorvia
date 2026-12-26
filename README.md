@@ -1,1 +1,109 @@
-Quorvia
+# Quorvia
+
+**Hybrid quantum-classical traffic signal optimisation — research platform.**
+
+Quorvia models a small road network, simulates traffic demand, proposes safe
+signal-control plans, and compares classical controllers with a QAOA-based
+hybrid approach on identical scenarios. It is a simulation research prototype:
+it is **not** connected to live traffic infrastructure and makes **no** claim of
+quantum advantage.
+
+> The source research blueprint in [`docs/PROJECT.md`](docs/PROJECT.md) uses the
+> working title *QuantumRoute*. Quorvia is the product/project name used in
+> code, UI and current documentation.
+
+## Status
+
+Phase 1 of 10 is complete: repository foundation, backend health scaffold,
+frontend design-token scaffold, CI and project governance. Mathematical model,
+classical controllers, SUMO integration, QAOA, experiment runner, API/DB,
+product UI and production hardening land in later phases.
+
+See:
+
+- [`docs/IMPLEMENTATION.md`](docs/IMPLEMENTATION.md) — phase plan, acceptance
+  criteria, status, commit messages.
+- [`docs/CONTEXT.md`](docs/CONTEXT.md) — shared agent context, pinned versions,
+  decisions and open research items.
+- [`docs/architecture.md`](docs/architecture.md) — system boundaries and current
+  vs planned components.
+- [`docs/CHANGES.md`](docs/CHANGES.md) — prompt/response/change ledger.
+- [`AGENTS.md`](AGENTS.md) — rules for contributors/agents.
+
+## Repository layout
+
+```text
+backend/            FastAPI + Pydantic backend (Python 3.11+)
+frontend/           React 19 + TypeScript + Vite + Tailwind v4 UI
+docs/               Blueprint, phase plan, context, architecture, change log
+docker-compose.yml  Local dev outline: PostgreSQL + API container
+.github/workflows/  CI quality gates
+```
+
+Future phases add `simulation/` (SUMO assets) and `experiments/` (protocol
+configs, scripts, generated reports).
+
+## Quick start (local development)
+
+Prerequisites: Python 3.11–3.14, Node 24+, npm. Docker is optional for Phase 1.
+On Windows PowerShell use `npm.cmd` (npm.ps1 execution policy).
+
+### Backend
+
+```powershell
+cd backend
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+```
+
+Health check: `http://127.0.0.1:8000/api/v1/health`
+(interactive docs at `/docs` outside production). Copy `.env.example` to `.env`
+at the repository root to change settings.
+
+Quality gates:
+
+```powershell
+.\.venv\Scripts\python.exe -m ruff format --check .
+.\.venv\Scripts\python.exe -m ruff check .
+.\.venv\Scripts\python.exe -m mypy app tests
+.\.venv\Scripts\python.exe -m pytest
+```
+
+### Frontend
+
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+Dev server: `http://localhost:5173` (proxies `/api` to the backend on port
+8000). Quality gates:
+
+```powershell
+npm.cmd run format:check
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd test
+npm.cmd run build
+```
+
+### Docker outline
+
+```powershell
+Copy-Item .env.example .env   # then edit the password
+docker compose up --build api
+```
+
+`docker-compose.yml` currently provides the dev PostgreSQL service and API
+container; the worker, frontend serving and production profiles arrive in
+Phases 7–9.
+
+## Research integrity
+
+Every metric displayed or reported will come from persisted simulator runs with
+recorded seeds, scenario versions and software versions. QAOA may or may not
+outperform classical baselines; both outcomes are reportable. Safety rules are
+enforced by an independent feasibility validator and simulator adapter, not by
+objective penalties alone.

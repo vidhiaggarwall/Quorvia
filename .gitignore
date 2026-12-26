@@ -1,3 +1,49 @@
-node_modules/
+# Secrets and local environment
 .env
-docs
+.env.*
+!.env.example
+
+# Node / frontend build output
+node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/coverage/
+frontend/.vite/
+frontend/*.tsbuildinfo
+*.tsbuildinfo
+npm-debug.log*
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Local databases and container data
+*.sqlite3
+*.sqlite3-journal
+*.db
+postgres-data/
+
+# Generated simulation and experiment output
+simulation/outputs/
+experiments/results/
+artifacts/
+logs/
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+docs/

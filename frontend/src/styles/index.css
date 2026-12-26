@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans:
+    'Familjen Grotesk Variable', 'Familjen Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', monospace;
+
+  --color-ink-950: #080d10;
+  --color-ink-900: #0b1216;
+  --color-ink-800: #101a1f;
+  --color-ink-700: #16232a;
+  --color-ink-600: #20323a;
+  --color-ink-500: #2c444e;
+
+  --color-bone-50: #f4f1e9;
+  --color-bone-100: #e9e4d8;
+  --color-bone-300: #c4beb0;
+  --color-mute-400: #8b9a9f;
+
+  --color-signal-amber: #f2b441;
+  --color-signal-go: #3ecfa0;
+  --color-signal-stop: #e05c3a;
+  --color-quantum: #a99bff;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: dark;
+    background-color: var(--color-ink-950);
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--color-ink-950);
+    color: var(--color-bone-100);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-signal-amber);
+    color: var(--color-ink-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal-amber);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  /* Faint drafting-paper grid; keeps the dark canvas from looking flat. */
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, rgb(44 68 78 / 0.32) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(44 68 78 / 0.32) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 78%);
+    mask-image: linear-gradient(to bottom, black 0%, transparent 78%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
